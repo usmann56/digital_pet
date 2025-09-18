@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -16,12 +17,40 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
   Color petColor = Colors.green;
   Icon petIcon = Icon(Icons.mood_outlined, size: 100, color: Colors.brown);
   String petMood = "Happy";
+  Timer? _hungerTimer; // Declare the timer var here with default value
+
+  // method to start the hunger timer
+  // extracted it as a func so I can manually test also
+  void _startHungerTimer() {
+    _hungerTimer?.cancel(); // prevent multiple timers
+    _hungerTimer = Timer.periodic(Duration(seconds: 30), (timer) {
+      setState(() {
+        hungerLevel += 5;
+        if (hungerLevel > 100) hungerLevel = 100;
+        _updateHappiness();
+        _updateColorMoodIcon();
+      });
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _startHungerTimer();
+  }
+
+  // override dispose to cancel the timer when the widget is removed
+  @override
+  void dispose() {
+    _hungerTimer?.cancel();
+    super.dispose();
+  }
 
   void _playWithPet() {
     setState(() {
       happinessLevel += 10;
       _updateHunger();
-      _updateColor();
+      _updateColorMoodIcon();
     });
   }
 
@@ -29,11 +58,11 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
     setState(() {
       hungerLevel -= 10;
       _updateHappiness();
-      _updateColor();
+      _updateColorMoodIcon();
     });
   }
 
-  void _updateColor() {
+  void _updateColorMoodIcon() {
     setState(() {
       if (happinessLevel > 70) {
         petColor = Colors.green;
