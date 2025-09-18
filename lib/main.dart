@@ -77,6 +77,41 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: <Widget>[
+            if (petName == "Your Pet")
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 32.0,
+                  vertical: 8.0,
+                ),
+                child: Column(
+                  children: [
+                    TextField(
+                      decoration: InputDecoration(
+                        labelText: 'Enter your pet\'s name',
+                        border: OutlineInputBorder(),
+                      ),
+                      onSubmitted: (value) {
+                        setState(() {
+                          petName = value;
+                        });
+                      },
+                    ),
+                    SizedBox(height: 8.0),
+                    ElevatedButton(
+                      onPressed: () {
+                        if (petName.trim().isEmpty) {
+                          setState(() {
+                            petName = "Your Pet";
+                          });
+                        }
+                        FocusScope.of(context).unfocus();
+                      },
+                      child: Text('Confirm Name'),
+                    ),
+                    SizedBox(height: 16.0),
+                  ],
+                ),
+              ),
             Container(
               color: petColor, // Set your desired background color here
               padding: EdgeInsets.all(8.0), // Optional: add some padding
