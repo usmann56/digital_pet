@@ -18,7 +18,8 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
   Icon petIcon = Icon(Icons.mood_outlined, size: 100, color: Colors.brown);
   String petMood = "Happy";
   Timer? _hungerTimer; // Declare the timer var here with default value
-  double energyLevel = 50;
+  double energyLevel = 0.5;
+  String selectedActivity = 'Play';
 
   // Duration in multiples of timerPeriodSeconds that is required for a win
   static const int winDuration = 5;
@@ -247,15 +248,39 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
                   'Hunger Level: $hungerLevel',
                   style: TextStyle(fontSize: 20.0),
                 ),
-                SizedBox(height: 32.0),
-                ElevatedButton(
-                  onPressed: _playWithPet,
-                  child: Text('Play with Your Pet'),
-                ),
-                SizedBox(height: 16.0),
-                ElevatedButton(
-                  onPressed: _feedPet,
-                  child: Text('Feed Your Pet'),
+                // Dropdown menu for selecting an activity
+                Column(
+                  children: [
+                    DropdownButton<String>(
+                      value: selectedActivity,
+                      items: <String>['Play', 'Feed']
+                          .map(
+                            (String value) => DropdownMenuItem<String>(
+                              value: value,
+                              child: Text(value),
+                            ),
+                          )
+                          .toList(),
+                      onChanged: (String? newValue) {
+                        if (newValue != null) {
+                          setState(() {
+                            selectedActivity = newValue;
+                          });
+                        }
+                      },
+                    ),
+                    SizedBox(height: 16.0),
+                    ElevatedButton(
+                      onPressed: () {
+                        if (selectedActivity == 'Play') {
+                          _playWithPet();
+                        } else if (selectedActivity == 'Feed') {
+                          _feedPet();
+                        }
+                      },
+                      child: Text('Confirm Activity'),
+                    ),
+                  ],
                 ),
                 SizedBox(height: 32.0),
                 Padding(
