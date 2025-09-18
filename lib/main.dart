@@ -19,16 +19,57 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
   String petMood = "Happy";
   Timer? _hungerTimer; // Declare the timer var here with default value
 
+  // Duration in multiples of timerPeriodSeconds that is required for a win
+  static const int winDuration = 5;
+  int _happinessAbove80Seconds = 0;
+  bool _hasWon = false;
+  static const int timerPeriodSeconds = 3;
+  late final int secondsToWin;
+
   // method to start the hunger timer
   // extracted it as a func so I can manually test also
   void _startHungerTimer() {
     _hungerTimer?.cancel(); // prevent multiple timers
-    _hungerTimer = Timer.periodic(Duration(seconds: 30), (timer) {
+    _hungerTimer = Timer.periodic(Duration(seconds: timerPeriodSeconds), (
+      timer,
+    ) {
       setState(() {
-        hungerLevel += 5;
-        if (hungerLevel > 100) hungerLevel = 100;
-        _updateHappiness();
-        _updateColorMoodIcon();
+        // Hunger increases every 30 seconds
+        if (timer.tick % 30 == 0) {
+          hungerLevel += 5;
+          if (hungerLevel > 100) {
+            hungerLevel = 100;
+            happinessLevel -= 20;
+          }
+          _updateColorMoodIcon();
+        }
+
+        if (happinessLevel > 80 && !_hasWon) {
+          _happinessAbove80Seconds++;
+          if (_happinessAbove80Seconds >= winDuration) {
+            _hasWon = true;
+            // Show a dialog or snackbar
+            showDialog(
+              context: context,
+              builder: (_) => AlertDialog(
+                title: Text('Congratulations!'),
+                content: Text(
+                  'You kept your pet happy for $secondsToWin seconds! You win!',
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: Text('OK'),
+                  ),
+                ],
+              ),
+            );
+          }
+        } else if (happinessLevel <= 80 && !_hasWon) {
+          _happinessAbove80Seconds = 0;
+        }
       });
     });
   }
@@ -36,6 +77,7 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
   @override
   void initState() {
     super.initState();
+    secondsToWin = winDuration * timerPeriodSeconds;
     _startHungerTimer();
   }
 
