@@ -18,6 +18,7 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
   Icon petIcon = Icon(Icons.mood_outlined, size: 100, color: Colors.brown);
   String petMood = "Happy";
   Timer? _hungerTimer; // Declare the timer var here with default value
+  double energyLevel = 50;
 
   // Duration in multiples of timerPeriodSeconds that is required for a win
   static const int winDuration = 5;
@@ -45,6 +46,7 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
             }
           }
           _updateColorMoodIcon();
+          _updateEnergy();
         }
 
         if (happinessLevel > 80 && !_hasWon) {
@@ -96,6 +98,7 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
       happinessLevel += 10;
       _updateHunger();
       _updateColorMoodIcon();
+      _updateEnergy();
     });
   }
 
@@ -104,6 +107,7 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
       hungerLevel -= 10;
       _updateHappiness();
       _updateColorMoodIcon();
+      _updateEnergy();
     });
   }
 
@@ -122,6 +126,12 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
         petIcon = Icon(Icons.mood_bad, size: 100, color: Colors.brown);
         petMood = "Unhappy";
       }
+    });
+  }
+
+  void _updateEnergy() {
+    setState(() {
+      energyLevel = ((happinessLevel + (100 - hungerLevel)) / 200);
     });
   }
 
@@ -261,8 +271,7 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
                       ),
                       SizedBox(height: 8.0),
                       LinearProgressIndicator(
-                        // Combination of happiness and hunger for energy
-                        value: (happinessLevel + (100 - hungerLevel)) / 200,
+                        value: energyLevel,
                         minHeight: 16,
                         backgroundColor: Colors.grey[300],
                         valueColor: AlwaysStoppedAnimation<Color>(
