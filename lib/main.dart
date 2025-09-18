@@ -170,78 +170,111 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: Text('Digital Pet')),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            if (petName == "Your Pet")
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 32.0,
-                  vertical: 8.0,
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                if (petName == "Your Pet")
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 32.0,
+                      vertical: 8.0,
+                    ),
+                    child: Column(
+                      children: [
+                        TextField(
+                          decoration: InputDecoration(
+                            labelText: 'Enter your pet\'s name',
+                            border: OutlineInputBorder(),
+                          ),
+                          onSubmitted: (value) {
+                            setState(() {
+                              petName = value;
+                            });
+                          },
+                        ),
+                        SizedBox(height: 8.0),
+                        ElevatedButton(
+                          onPressed: () {
+                            if (petName.trim().isEmpty) {
+                              setState(() {
+                                petName = "Your Pet";
+                              });
+                            }
+                            FocusScope.of(context).unfocus();
+                          },
+                          child: Text('Confirm Name'),
+                        ),
+                        SizedBox(height: 16.0),
+                      ],
+                    ),
+                  ),
+                Container(
+                  color: petColor,
+                  padding: EdgeInsets.all(8.0),
+                  child: Image.asset(
+                    'assets/GSU-Pantherhead.png',
+                    height: 120,
+                    width: 120,
+                  ),
                 ),
-                child: Column(
-                  children: [
-                    TextField(
-                      decoration: InputDecoration(
-                        labelText: 'Enter your pet\'s name',
-                        border: OutlineInputBorder(),
+                SizedBox(height: 16.0),
+                Text('Mood: $petMood', style: TextStyle(fontSize: 20.0)),
+                SizedBox(height: 16.0),
+                petIcon,
+                SizedBox(height: 16.0),
+                Text('Name: $petName', style: TextStyle(fontSize: 20.0)),
+                SizedBox(height: 16.0),
+                Text(
+                  'Happiness Level: $happinessLevel',
+                  style: TextStyle(fontSize: 20.0),
+                ),
+                SizedBox(height: 16.0),
+                Text(
+                  'Hunger Level: $hungerLevel',
+                  style: TextStyle(fontSize: 20.0),
+                ),
+                SizedBox(height: 32.0),
+                ElevatedButton(
+                  onPressed: _playWithPet,
+                  child: Text('Play with Your Pet'),
+                ),
+                SizedBox(height: 16.0),
+                ElevatedButton(
+                  onPressed: _feedPet,
+                  child: Text('Feed Your Pet'),
+                ),
+                SizedBox(height: 32.0),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 32.0),
+                  child: Column(
+                    children: [
+                      Text(
+                        'Energy',
+                        style: TextStyle(
+                          fontSize: 18.0,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                      onSubmitted: (value) {
-                        setState(() {
-                          petName = value;
-                        });
-                      },
-                    ),
-                    SizedBox(height: 8.0),
-                    ElevatedButton(
-                      onPressed: () {
-                        if (petName.trim().isEmpty) {
-                          setState(() {
-                            petName = "Your Pet";
-                          });
-                        }
-                        FocusScope.of(context).unfocus();
-                      },
-                      child: Text('Confirm Name'),
-                    ),
-                    SizedBox(height: 16.0),
-                  ],
+                      SizedBox(height: 8.0),
+                      LinearProgressIndicator(
+                        // Combination of happiness and hunger for energy
+                        value: (happinessLevel + (100 - hungerLevel)) / 200,
+                        minHeight: 16,
+                        backgroundColor: Colors.grey[300],
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          Colors.blueAccent,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            Container(
-              color: petColor, // Set your desired background color here
-              padding: EdgeInsets.all(8.0), // Optional: add some padding
-              child: Image.asset(
-                'assets/GSU-Pantherhead.png',
-                height: 120,
-                width: 120,
-              ),
+              ],
             ),
-            SizedBox(height: 16.0),
-            Text('Mood: $petMood', style: TextStyle(fontSize: 20.0)),
-            SizedBox(height: 16.0),
-            petIcon,
-            SizedBox(height: 16.0),
-            Text('Name: $petName', style: TextStyle(fontSize: 20.0)),
-            SizedBox(height: 16.0),
-            Text(
-              'Happiness Level: $happinessLevel',
-              style: TextStyle(fontSize: 20.0),
-            ),
-            SizedBox(height: 16.0),
-            Text(
-              'Hunger Level: $hungerLevel',
-              style: TextStyle(fontSize: 20.0),
-            ),
-            SizedBox(height: 32.0),
-            ElevatedButton(
-              onPressed: _playWithPet,
-              child: Text('Play with Your Pet'),
-            ),
-            SizedBox(height: 16.0),
-            ElevatedButton(onPressed: _feedPet, child: Text('Feed Your Pet')),
-          ],
+          ),
         ),
       ),
     );
