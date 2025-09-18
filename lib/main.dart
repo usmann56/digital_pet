@@ -40,6 +40,9 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
           if (hungerLevel > 100) {
             hungerLevel = 100;
             happinessLevel -= 20;
+            if (happinessLevel < 10) {
+              _showGameOverDialog();
+            }
           }
           _updateColorMoodIcon();
         }
@@ -136,8 +139,31 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
       if (hungerLevel > 100) {
         hungerLevel = 100;
         happinessLevel -= 20;
+        if (happinessLevel < 10) {
+          _showGameOverDialog();
+        }
       }
     });
+  }
+
+  _showGameOverDialog() {
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Text('You Lost!'),
+        content: Text(
+          'Your pet is too unhappy. Try to keep it happier next time!',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+            },
+            child: Text('I will try again!'),
+          ),
+        ],
+      ),
+    );
   }
 
   @override
