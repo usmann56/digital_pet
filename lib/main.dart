@@ -14,6 +14,8 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
   int happinessLevel = 50;
   int hungerLevel = 50;
   Color petColor = Colors.green;
+  Icon petIcon = Icon(Icons.mood_outlined, size: 100, color: Colors.brown);
+  String petMood = "Happy";
 
   void _playWithPet() {
     setState(() {
@@ -35,10 +37,16 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
     setState(() {
       if (happinessLevel > 70) {
         petColor = Colors.green;
+        petIcon = Icon(Icons.mood_outlined, size: 100, color: Colors.brown);
+        petMood = "Happy";
       } else if (happinessLevel > 30) {
         petColor = Colors.yellow;
+        petIcon = Icon(Icons.sentiment_neutral, size: 100, color: Colors.brown);
+        petMood = "Neutral";
       } else {
         petColor = Colors.red;
+        petIcon = Icon(Icons.mood_bad, size: 100, color: Colors.brown);
+        petMood = "Unhappy";
       }
     });
   }
@@ -78,6 +86,10 @@ class _DigitalPetAppState extends State<DigitalPetApp> {
                 width: 120,
               ),
             ),
+            SizedBox(height: 16.0),
+            Text('Mood: $petMood', style: TextStyle(fontSize: 20.0)),
+            SizedBox(height: 16.0),
+            petIcon,
             SizedBox(height: 16.0),
             Text('Name: $petName', style: TextStyle(fontSize: 20.0)),
             SizedBox(height: 16.0),
